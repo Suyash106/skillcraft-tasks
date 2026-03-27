@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch Web App</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1f1c2c,#928dab);
+}
+
+.container{
+    background:#111;
+    padding:40px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+.time{
+    font-size:40px;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+.buttons{
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.start{
+    background:#28a745;
+    color:white;
+}
+
+.pause{
+    background:#ffc107;
+}
+
+.reset{
+    background:#dc3545;
+    color:white;
+}
+
+.lap{
+    background:#17a2b8;
+    color:white;
+}
+
+button:hover{
+    opacity:0.8;
+}
+
+.laps{
+    max-height:150px;
+    overflow-y:auto;
+    text-align:left;
+    margin-top:10px;
+}
+
+.laps li{
+    padding:5px 0;
+    border-bottom:1px solid #333;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Stopwatch</h1>
+    <div class="time" id="display">00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="startTimer()">Start</button>
+        <button class="pause" onclick="pauseTimer()">Pause</button>
+        <button class="reset" onclick="resetTimer()">Reset</button>
+        <button class="lap" onclick="recordLap()">Lap</button>
+    </div>
+
+    <ul class="laps" id="laps"></ul>
+</div>
+
+<script>
+let timer;
+let seconds = 0;
+let minutes = 0;
+let hours = 0;
+let running = false;
+let lapCount = 0;
+
+function updateDisplay(){
+    let h = hours < 10 ? "0" + hours : hours;
+    let m = minutes < 10 ? "0" + minutes : minutes;
+    let s = seconds < 10 ? "0" + seconds : seconds;
+    document.getElementById("display").innerText = h + ":" + m + ":" + s;
+}
+
+function startTimer(){
+    if(!running){
+        running = true;
+        timer = setInterval(()=>{
+            seconds++;
+            if(seconds == 60){
+                seconds = 0;
+                minutes++;
+            }
+            if(minutes == 60){
+                minutes = 0;
+                hours++;
+            }
+            updateDisplay();
+        },1000);
+    }
+}
+
+function pauseTimer(){
+    running = false;
+    clearInterval(timer);
+}
+
+function resetTimer(){
+    running = false;
+    clearInterval(timer);
+    seconds = 0;
+    minutes = 0;
+    hours = 0;
+    lapCount = 0;
+    document.getElementById("laps").innerHTML = "";
+    updateDisplay();
+}
+
+function recordLap(){
+    if(running){
+        lapCount++;
+        let lapTime = document.getElementById("display").innerText;
+        let li = document.createElement("li");
+        li.innerText = "Lap " + lapCount + " - " + lapTime;
+        document.getElementById("laps").appendChild(li);
+    }
+}
+</script>
+
+</body>
+</html>
